@@ -14,7 +14,7 @@
 
 The idea is to learn an embedding of the sentences to a space such that questions from the same category will cluster together. It is an interesting variant of unsupervised learning. We'll do this as follows:
 
-1. The model will be a variant of an RNN, that will take as input words one at a time and return a low dimensional vector. This vector will represent a probability vector for the different types of questions.
+1. The model will be a variant of an RNN, that will take as input words one at a time and return a low dimensional vector. This vector will represent a probability vector for the different types of questions, say with a softmax layer.
 2. The loss function will be a weighted average of two constraints:
     1. Duplicate questions will be close. The scalar product of the two questions to the loss function will be bigger for duplicate questions.
     2. Fix the distribution of labels. Say, if we want the distribution to be gaussian, we'll add to the loss function the squared norm of the vector counting the expected amount of questions for each label. We can try and see what should be the real distribution after several learning iterations.
